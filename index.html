@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="生年月日から学年ごとの在籍期間と主な入学・卒業年月を確認できる早見表です。">
+    <title>進学年ナビ｜学年・学歴早見表</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <p class="eyebrow">School year timeline</p>
+        <h1>進学年ナビ</h1>
+        <p class="lead">生年月日から、学年ごとの在籍期間と入学・卒業年月をすぐに確認できます。</p>
+      </header>
+
+      <section class="input-card" aria-labelledby="input-title">
+        <div>
+          <h2 id="input-title">生年月日を入力</h2>
+          <p class="helper">選択すると現在の年齢も表示されます。</p>
+        </div>
+        <form id="birthday-form" novalidate>
+          <div class="date-fields">
+            <label>年<select id="input-year" required><option value="">選択</option></select></label>
+            <label>月<select id="input-month" required><option value="">選択</option></select></label>
+            <label>日<select id="input-day" required><option value="">選択</option></select></label>
+          </div>
+          <p id="age-label" class="age" aria-live="polite">年齢：―</p>
+          <p id="error-message" class="error" role="alert"></p>
+          <div class="actions">
+            <button class="button primary" type="submit">早見表を表示</button>
+            <button class="button secondary" type="reset">クリア</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" hidden>
+        <div class="result-heading">
+          <div><p class="eyebrow">Your timeline</p><h2>学年・学歴早見表</h2></div>
+          <p id="birthday-summary" class="summary"></p>
+        </div>
+        <div class="table-grid">
+          <article class="table-card">
+            <h3><span class="dot blue"></span>学年ごとの在籍期間</h3>
+            <div class="table-scroll"><table><thead><tr><th>学年</th><th>期間</th></tr></thead><tbody id="grade-body"></tbody></table></div>
+          </article>
+          <article class="table-card">
+            <h3><span class="dot coral"></span>主な入学・卒業年月</h3>
+            <div class="table-scroll"><table><thead><tr><th>学歴</th><th>年月</th></tr></thead><tbody id="history-body"></tbody></table></div>
+          </article>
+        </div>
+        <p class="note">※浪人・留年・休学・留学などは考慮していません。4月2日〜翌年4月1日生まれを同じ学年として計算します。</p>
+      </section>
+    </main>
+    <footer>進学年ナビ <span aria-hidden="true">·</span> 学年・学歴早見表</footer>
+  </body>
+</html>
